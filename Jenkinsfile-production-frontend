@@ -30,6 +30,19 @@ pipeline {
         GIT_COMMIT = ''
     }
 
+    triggers {
+        GenericTrigger(
+        genericVariables: [
+            [key: 'ACTION', value: '$.action'],
+            [key: 'MERGED', value: '$.pull_request.merged'],
+        ],
+        token: 'frontend-token',
+        causeString: 'PR merged: $ACTION $MERGED',
+        regexpFilterText: '$ACTION $MERGED',
+        regexpFilterExpression: '^closed true$'
+        )
+    }
+
     stages {
         stage('Setup server dependencies') {
             when {

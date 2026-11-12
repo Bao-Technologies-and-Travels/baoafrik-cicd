@@ -32,6 +32,20 @@ pipeline {
         WEEKLY_REPORT_RECIPIENTS = 'toni.ebong@baotechnologiesandtravels.com'
     }
 
+    triggers {
+        GenericTrigger(
+        genericVariables: [
+            [key: 'ACTION', value: '$.action'],
+            [key: 'MERGED', value: '$.pull_request.merged'],
+        ],
+        token: 'backend-token',
+        causeString: 'PR merged: $ACTION $MERGED',
+        regexpFilterText: '$ACTION $MERGED',
+        regexpFilterExpression: '^closed true$'
+        )
+    }
+
+
     stages {
         stage('Setup server dependencies') {
             when {
