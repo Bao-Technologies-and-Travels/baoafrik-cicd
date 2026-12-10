@@ -171,6 +171,7 @@ pipeline {
                     string(credentialsId: 'admin_jwt_secret', variable: 'ADMIN_JWT_SECRET'),
                     string(credentialsId: 'admin_jwt_refresh_secret', variable: 'ADMIN_JWT_REFRESH_SECRET'),
                     string(credentialsId: 'admin_subdomain', variable: 'ADMIN_SUBDOMAIN'),
+                    string(credentialsId: 'metrics_token', variable: 'METRICS_TOKEN'),
                 ]) {
                     sshagent([env.SSH_KEY_ID]) {
                         sh """
@@ -262,6 +263,9 @@ MTARGET_USERNAME="${MTARGET_USERNAME}"
 MTARGET_PASSWORD="${MTARGET_PASSWORD}"
 MTARGET_SENDER="${MTARGET_SENDER}"
 MTARGET_API_URL="${MTARGET_API_URL}"
+
+METRICS_TOKEN="${METRICS_TOKEN}"
+
 EOF
 
                             chmod 600 .env
