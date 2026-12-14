@@ -16,7 +16,7 @@ pipeline {
     environment {
         NODE_ENV = 'staging'
         SSH_KEY_ID = 'baoafrik-key'
-        SSH_HOST = 'ashprincepageo@34.51.184.74'
+        SSH_HOST = 'ashprincepageo@200.0.0.4'
         APP_DIR = '$HOME/baoafrik-backend'
         APP_NAME = 'backend'
         REPO_URL = 'git@github.com:Bao-Technologies-and-Travels/baoafrik-backend.git'
