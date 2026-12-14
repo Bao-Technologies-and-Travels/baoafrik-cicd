@@ -24,10 +24,22 @@ resource "google_compute_firewall" "allow_web" {
 
   allow {
     protocol = "tcp"
-    ports    = ["22", "80", "443", "8080", "3000", "3001", "3500", "9090"]
+    ports    = ["80", "443", "8080", "3000", "3001", "3500", "4000", "4001", "9090"]
   }
 
   source_ranges = ["0.0.0.0/0"]
+}
+
+resource "google_compute_firewall" "allow_ssh" {
+  name    = "${var.vpc_name}-allow-ssh"
+  network = google_compute_network.vpc.name
+
+  allow {
+    protocol = "tcp"
+    ports    = ["22"]
+  }
+
+  source_ranges = [var.vpc_cidr, "35.235.240.0/20"]
 }
 
 resource "google_compute_firewall" "allow_db" {

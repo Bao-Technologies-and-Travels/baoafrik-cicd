@@ -55,18 +55,18 @@ variable "blog_disk_size" {
   default     = 10
 }
 
-variable "db_name" {
-  type = string
-}
+# variable "db_name" {
+#   type = string
+# }
 
-variable "db_username" {
-  type = string
-}
+# variable "db_username" {
+#   type = string
+# }
 
-variable "db_password" {
-  type      = string
-  sensitive = true
-}
+# variable "db_password" {
+#   type      = string
+#   sensitive = true
+# }
 
 variable "prod_bucket_name" {
   type = string
