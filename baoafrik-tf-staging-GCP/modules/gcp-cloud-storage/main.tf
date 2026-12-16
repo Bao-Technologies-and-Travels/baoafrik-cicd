@@ -1,7 +1,8 @@
 resource "google_storage_bucket" "staging" {
-  name          = var.staging_bucket_name
-  location      = var.region
-  force_destroy = true
+  name                     = var.staging_bucket_name
+  location                 = var.region
+  force_destroy            = true
+  public_access_prevention = "inherited"
 
   cors {
     origin = [
@@ -15,9 +16,10 @@ resource "google_storage_bucket" "staging" {
 }
 
 resource "google_storage_bucket" "dev" {
-  name          = var.dev_bucket_name
-  location      = var.region
-  force_destroy = true
+  name                     = var.dev_bucket_name
+  location                 = var.region
+  force_destroy            = true
+  public_access_prevention = "inherited"
 
   cors {
     origin = [
@@ -30,17 +32,17 @@ resource "google_storage_bucket" "dev" {
   }
 }
 
-# resource "google_storage_bucket_iam_member" "staging_public_read" {
-#   bucket = google_storage_bucket.staging.name
-#   role   = "roles/storage.objectViewer"
-#   member = "allUsers"
-# }
+resource "google_storage_bucket_iam_member" "staging_public_read" {
+  bucket = google_storage_bucket.staging.name
+  role   = "roles/storage.objectViewer"
+  member = "allUsers"
+}
 
-# resource "google_storage_bucket_iam_member" "dev_public_read" {# 
-#   bucket = google_storage_bucket.dev.name
-#   role   = "roles/storage.objectViewer"
-#   member = "allUsers"
-# }
+resource "google_storage_bucket_iam_member" "dev_public_read" {
+  bucket = google_storage_bucket.dev.name
+  role   = "roles/storage.objectViewer"
+  member = "allUsers"
+}
 
 resource "google_storage_bucket_iam_member" "dev_service_account_access" {
   bucket = google_storage_bucket.dev.name

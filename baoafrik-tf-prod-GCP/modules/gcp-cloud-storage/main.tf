@@ -1,7 +1,8 @@
 resource "google_storage_bucket" "prod" {
-  name          = var.prod_bucket_name
-  location      = var.region
-  force_destroy = false
+  name                     = var.prod_bucket_name
+  location                 = var.region
+  force_destroy            = false
+  public_access_prevention = "inherited"
 
   cors {
     origin = [
@@ -18,4 +19,10 @@ resource "google_storage_bucket_iam_member" "prod_service_account_access" {
   bucket = google_storage_bucket.prod.name
   role   = "roles/storage.admin"
   member = "serviceAccount:${var.service_account_email}"
+}
+
+resource "google_storage_bucket_iam_member" "prod_public_read" {
+  bucket = google_storage_bucket.prod.name
+  role   = "roles/storage.objectViewer"
+  member = "allUsers"
 }
