@@ -53,7 +53,7 @@ pipeline {
 
                 sshagent([env.SSH_KEY_ID]) {
                     sh """
-                    ssh -o StrictHostKeyChecking=no ${SSH_HOST} '
+                    ssh -A -o StrictHostKeyChecking=no ${SSH_HOST} '
                         set -e
 
                         # Refresh package index only (no dist-upgrade during deploys)
@@ -92,7 +92,7 @@ pipeline {
                 echo 'Cloning frontend repository...'
                 sshagent([env.SSH_KEY_ID]) {
                     sh '''
-                    ssh -o StrictHostKeyChecking=no ''' + SSH_HOST + ''' '
+                    ssh -A -o StrictHostKeyChecking=no ''' + SSH_HOST + ''' '
                         set -e
 
                         # Get current commit hash before cloning/pulling
@@ -152,7 +152,7 @@ pipeline {
                 ]) {
                     sshagent([env.SSH_KEY_ID]) {
                         sh """
-                        ssh -o StrictHostKeyChecking=no ${SSH_HOST} '
+                        ssh -A -o StrictHostKeyChecking=no ${SSH_HOST} '
                             set -e
                             cd ${APP_DIR}
 
@@ -192,7 +192,7 @@ EOF
 
                 sshagent([env.SSH_KEY_ID]) {
                     sh """
-                    ssh -o StrictHostKeyChecking=no ${SSH_HOST} '
+                    ssh -A -o StrictHostKeyChecking=no ${SSH_HOST} '
                         echo "Starting frontend deployment..."
 
                         cd ${APP_DIR}
