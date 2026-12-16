@@ -21,8 +21,8 @@ resource "google_project_iam_member" "app_storage_viewer" {
   member  = "serviceAccount:${google_service_account.app.email}"
 }
 
-resource "google_storage_bucket_iam_member" "public_read" {
-  bucket = var.dev_bucket
-  role   = "roles/storage.objectViewer"
-  member = "allUsers"
-}
+# resource "google_storage_bucket_iam_member" "public_read" {
+#   bucket = var.dev_bucket
+#   role   = "roles/storage.objectViewer"
+#   member = "allUsers"
+# }

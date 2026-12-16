@@ -30,17 +30,17 @@ resource "google_storage_bucket" "dev" {
   }
 }
 
-resource "google_storage_bucket_iam_member" "staging_public_read" {
-  bucket = google_storage_bucket.staging.name
-  role   = "roles/storage.objectViewer"
-  member = "allUsers"
-}
+# resource "google_storage_bucket_iam_member" "staging_public_read" {
+#   bucket = google_storage_bucket.staging.name
+#   role   = "roles/storage.objectViewer"
+#   member = "allUsers"
+# }
 
-resource "google_storage_bucket_iam_member" "dev_public_read" {
-  bucket = google_storage_bucket.dev.name
-  role   = "roles/storage.objectViewer"
-  member = "allUsers"
-}
+# resource "google_storage_bucket_iam_member" "dev_public_read" {# 
+#   bucket = google_storage_bucket.dev.name
+#   role   = "roles/storage.objectViewer"
+#   member = "allUsers"
+# }
 
 resource "google_storage_bucket_iam_member" "dev_service_account_access" {
   bucket = google_storage_bucket.dev.name
