@@ -51,7 +51,7 @@ pipeline {
             steps {
                 echo 'Bootstrapping server dependencies (one-time, on-demand)...'
 
-                sshagent([env.SSH_KEY_ID]) {
+                sshagent([env.SSH_KEY_ID, 'baoafrik-jenkins']) {
                     sh """
                     ssh -A -o StrictHostKeyChecking=no ${SSH_HOST} '
                         set -e
@@ -90,7 +90,7 @@ pipeline {
         stage('Clone frontend Repository') {
             steps {
                 echo 'Cloning frontend repository...'
-                sshagent([env.SSH_KEY_ID]) {
+                sshagent([env.SSH_KEY_ID, 'baoafrik-jenkins']) {
                     sh '''
                     ssh -A -o StrictHostKeyChecking=no ''' + SSH_HOST + ''' '
                         set -e
@@ -150,7 +150,7 @@ pipeline {
                     string(credentialsId: 'app_encryption_key',  variable: 'APP_ENCRYPTION_KEY'),
                     string(credentialsId: 'db_encryption_key',  variable: 'DB_ENCRYPTION_KEY'),
                 ]) {
-                    sshagent([env.SSH_KEY_ID]) {
+                    sshagent([env.SSH_KEY_ID, 'baoafrik-jenkins']) {
                         sh """
                         ssh -A -o StrictHostKeyChecking=no ${SSH_HOST} '
                             set -e
@@ -190,7 +190,7 @@ EOF
             steps {
                 echo 'Deploying frontend on server...'
 
-                sshagent([env.SSH_KEY_ID]) {
+                sshagent([env.SSH_KEY_ID, 'baoafrik-jenkins']) {
                     sh """
                     ssh -A -o StrictHostKeyChecking=no ${SSH_HOST} '
                         echo "Starting frontend deployment..."
